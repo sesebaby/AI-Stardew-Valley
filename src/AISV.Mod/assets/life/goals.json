@@ -1,0 +1,342 @@
+// 村民自己的心愿：每周可能往前走一步，走到最后一步就达成，在 ending.location 演一段。
+// help.step：推进到第几步时托你找东西（要在最后一步之前）。lines：AI 没写成时的台词，"谁|说什么|心情"（happy/surprised/sad/angry/neutral）。
+// x, y：主角站哪一格（不写就用这个地方默认的空地）。prop：assets/life/props/<名字>.png，或者原版贴图的一块"贴图@x,y,宽,高"；道具底边正中对着主角往右 propDx、往下 propDy 格（默认 0, -1，主角身后）。art：日记里夹的画，assets/diary/life/<名字>.png。
+// 避开原版已有的剧情线：Elliott 出书、Clint 和 Emily、Shane 养鸡、Willy 修船。
+{
+  "goals": [
+    {
+      "id": "haley_exhibit", "npc": "Haley", "goal": "办一次自己的摄影展",
+      "steps": ["把这些年拍的照片全翻出来，一张张挑", "说服刘易斯镇长借广场一天", "把挑好的照片冲洗出来、钉上相框", "在镇广场办了摄影展"],
+      "help": { "step": 2, "item": "(O)388", "amount": 20, "ask": "我要给照片做相框，你能帮我弄 20 块木头吗？我可不想自己去砍树……", "thanks": "太好了！这下每张照片都有像样的相框了。" },
+      "setback": { "title": "显影药水泼了半桌", "prompt": "海莉洗到最后一批底片时不小心打翻了显影液，好几张风景照差一点报废，得重新凑木框补印。", "rescueCost": 250, "rescueItem": "(O)388", "rescueAmount": 10, "delayNote": "她咬着嘴唇重洗了好几个晚上，展览也跟着推迟了几天。" },
+      "benefit": { "id": "benefit_haley_exhibit", "title": "镇上的快门记忆", "summary": "镇广场留着大家合拍的照片墙，海莉的照相馆让全镇心情更明亮。", "kind": "mood", "value": 8 },
+      "ending": { "location": "Town", "cast": ["Haley", "Emily", "Alex"], "prop": "photo_board", "propDx": 0, "propDy": -1,
+        "lines": ["Haley|你来啦！这些全是我拍的，连我自己都不敢相信攒了这么多。|happy", "Emily|我早就说过，你看东西的眼光和别人不一样。|happy", "Alex|这张海边的……拍的是我吧？我居然这么帅。|surprised", "Haley|别自作多情，我拍的是海鸥。不过……谢谢你们都来了。|happy"],
+        "art": "haley_exhibit" },
+      "newJob": "开了个小照相馆，帮镇上的人拍照", "newWage": 300
+    },
+    {
+      "id": "sam_gig", "npc": "Sam", "goal": "让乐队第一次正式登台",
+      "steps": ["熬夜写完了一首新歌", "拉着塞巴斯蒂安和阿比盖尔排练了好几个晚上", "说动格斯让出酒吧的一个晚上", "乐队在酒吧第一次正式演出"],
+      "help": { "step": 2, "item": "(O)787", "amount": 1, "ask": "音箱又烧了……你能帮我找一个电池组吗？没电演出就泡汤了。", "thanks": "电池组！你真是救星，演出那天你一定要来。" },
+      "setback": { "title": "琴弦崩断在演出前夜", "prompt": "山姆排练太狠，新换的琴弦和老旧插头一块儿罢工了，不快点补上供电整场演出都要取消。", "rescueCost": 300, "rescueItem": "(O)787", "rescueAmount": 1, "delayNote": "乐队只好先在地下室干练，演出排期往后顺延。" },
+      "benefit": { "id": "benefit_sam_gig", "title": "周末酒吧现场", "summary": "星之果实酒吧多了一晚现场演出，周末大家更有地方凑热闹。", "kind": "mood", "value": 8 },
+      "ending": { "location": "Saloon", "cast": ["Sam", "Sebastian", "Abigail", "Gus"], "prop": "band_poster", "propDx": 0, "propDy": -1,
+        "lines": ["Sam|大家好！我们是……呃，我们还没定名字。总之，第一首歌！|happy", "Sebastian|……他紧张的时候话特别多。|neutral", "Abigail|别管他了，鼓点我来起，一、二、三！|happy", "Gus|哈哈，这家酒吧好多年没这么热闹了！|happy", "Sam|谢谢大家！我们还会再来的！|happy"],
+        "art": "sam_gig" },
+      "newJob": "在 Joja 打零工，周末在酒吧驻唱", "newWage": 380
+    },
+    {
+      "id": "leah_gallery", "npc": "Leah", "goal": "开一次个人画展",
+      "steps": ["关在小屋里画完了一组新画", "到海边捡浮木，做画框和小雕塑", "在森林里自己的小屋外办了画展"],
+      "help": { "step": 1, "item": "(O)169", "amount": 3, "ask": "我想用海边的浮木做画框，你去海滩时能帮我捡 3 块吗？", "thanks": "这几块形状真好，我已经想好怎么用了。" },
+      "setback": { "title": "潮湿坏了两块木料", "prompt": "林边连日阴雨，莉亚攒好的画框木料发了潮，如果凑不齐干木头就只能砍掉一半展品。", "rescueCost": 220, "rescueItem": "(O)388", "rescueAmount": 15, "delayNote": "她只好把画布先收进屋里烤干，画展慢了些。" },
+      "benefit": { "id": "benefit_leah_gallery", "title": "林间画作的口碑", "summary": "森林小屋的名气传开，莉亚的创作订单稳了不少。", "kind": "economy", "value": 50 },
+      "ending": { "location": "Forest", "cast": ["Leah", "Elliott", "Robin"], "prop": "leah_easel", "propDx": 1, "propDy": 0,
+        "lines": ["Leah|我以前从来不敢把画拿给别人看……今天全摆出来了。|happy", "Elliott|这幅森林的晨雾，几乎能闻到湿润的泥土味。|happy", "Robin|画框是浮木做的？手艺真不错，下回教教我。|surprised", "Leah|谢谢你们……这比卖掉一幅画还让我高兴。|happy"],
+        "art": "leah_gallery" },
+      "newJob": "卖画，也接雕刻的订单", "newWage": 450
+    },
+    {
+      "id": "maru_invention", "npc": "Maru", "goal": "做出一台会自己浇水的机器人",
+      "steps": ["画完了机器人的图纸", "在家里的工作间组装零件", "第一次试车，机器人把整个院子都浇湿了", "机器人终于听话地浇完了一排花"],
+      "help": { "step": 1, "item": "(O)334", "amount": 3, "ask": "我的机器人还差关节的零件，能帮我找 3 根铜锭吗？", "thanks": "铜锭！这下关节终于能动了，谢谢你！" },
+      "setback": { "title": "电路板试车时冒了青烟", "prompt": "马鲁刚接通电源，控制芯片就烧黑了一角，得再添一点铁锭或资金重焊。", "rescueCost": 320, "rescueItem": "(O)335", "rescueAmount": 2, "delayNote": "她摘下护目镜叹了口气，重新画起了布线图。" },
+      "benefit": { "id": "benefit_maru_invention", "title": "工坊小帮手", "summary": "自动浇水小机器成了山脚一景，玛鲁在研发上越做越顺。", "kind": "friendship", "value": 20 },
+      "ending": { "location": "Mountain", "cast": ["Maru", "Demetrius", "Robin"], "prop": "maru_robot", "propDx": 1, "propDy": 0,
+        "lines": ["Maru|好，大家退后一点……启动！|happy", "Robin|它、它真的在浇花！我的小姑娘！|surprised", "Demetrius|数据记录下来了吗？这可是值得写进论文的成果。|happy", "Maru|下一步，我要让它学会自己回家充电。|happy"],
+        "art": "maru_invention" }
+    },
+    {
+      "id": "penny_class", "npc": "Penny", "goal": "在博物馆给全镇上一堂课",
+      "steps": ["熬夜写好了讲义", "冈瑟答应借出博物馆的阅览室", "在博物馆给大家讲了一堂矿石课"],
+      "help": { "step": 1, "item": "(O)80", "amount": 2, "ask": "我想上课时让大家亲手摸摸真的石英，你能帮我找 2 块吗？", "thanks": "这两块真漂亮，孩子们肯定会喜欢的。" },
+      "setback": { "title": "借来的教具箱摔坏了角", "prompt": "佩妮把装标本的木盒抱去博物馆时不小心绊了一下，标牌散了一地，得补齐石英标本。", "rescueCost": 200, "rescueItem": "(O)80", "rescueAmount": 2, "delayNote": "她蹲在地上把教案一页页重新理好，决定再多练两遍。" },
+      "benefit": { "id": "benefit_penny_class", "title": "每月一次的矿石课", "summary": "博物馆多了一堂面向全镇的科普课，佩妮有了稳定的授课工作。", "kind": "friendship", "value": 25 },
+      "ending": { "location": "ArchaeologyHouse", "cast": ["Penny", "Gunther", "Vincent", "Jas"], "prop": "penny_board", "propDx": 0, "propDy": -1,
+        "lines": ["Penny|大家好……今天我们来认识一下山里的矿石。|neutral", "Vincent|这块石头会发光！我能带回家吗？|surprised", "Jas|佩妮老师讲得比书上清楚多了。|happy", "Gunther|讲得很好，以后每个月都来讲一次吧。|happy", "Penny|真、真的吗？我一定会好好准备的！|happy"],
+        "art": "penny_class" },
+      "newJob": "给孩子上课，每个月去博物馆讲一次", "newWage": 350
+    },
+    {
+      "id": "abigail_hike", "npc": "Abigail", "goal": "一个人走一趟山那边的远路",
+      "steps": ["偷偷收拾好了背包和地图", "为了这趟远行和爸爸吵了一架", "天没亮就出发了", "平平安安走完了全程回来"],
+      "help": { "step": 1, "item": "(O)216", "amount": 2, "ask": "我要出远门，路上得带点吃的……你能帮我买两个面包吗？别告诉我爸。", "thanks": "够我撑到山那边了，谢啦，这是我们俩的秘密。" },
+      "setback": { "title": "暴雨冲断了山脚便桥", "prompt": "夜里大雨把山口的小木桥泡歪了，阿比盖尔卡在家里闷得直跺脚，只差一点口粮和木头修好路。", "rescueCost": 240, "rescueItem": "(O)216", "rescueAmount": 2, "delayNote": "她只好把背包先压回床底，等路干了再动身。" },
+      "benefit": { "id": "benefit_abigail_hike", "title": "手绘山路图", "summary": "阿比盖尔的路线图记下了山脊近路，她和家里也多了几分体谅。", "kind": "mood", "value": 6 },
+      "ending": { "location": "Mountain", "cast": ["Abigail", "Caroline", "Pierre"], "prop": "hiking_map", "propDx": 0, "propDy": -1,
+        "lines": ["Abigail|我回来了！你们看，我把一路走过的地方都画在地图上了。|happy", "Caroline|你这孩子……平安回来就好。|sad", "Pierre|下回出门……至少先跟我说一声。|neutral", "Abigail|知道啦。不过下回，我想走得更远。|happy"],
+        "art": "abigail_hike" }
+    },
+    {
+      "id": "pam_karaoke", "npc": "Pam", "goal": "在酒吧办一场卡拉OK之夜",
+      "steps": ["软磨硬泡让格斯点了头", "每天开着巴士练老歌", "在酒吧办了一场卡拉OK之夜"],
+      "help": { "step": 1, "item": "(O)395", "amount": 3, "ask": "我这嗓子得润一润，你能给我带 3 杯咖啡吗？今晚还要练歌。", "thanks": "好咖啡！今晚我能唱到天亮。" },
+      "setback": { "title": "老话筒啸叫个不停", "prompt": "帕姆借来的旧麦克风接上音箱就滋啦响，得弄块电池或者找格斯凑点钱修一修。", "rescueCost": 250, "rescueItem": "(O)395", "rescueAmount": 2, "delayNote": "她清了清嗓子，只好先把歌单贴在墙上等下礼拜。" },
+      "benefit": { "id": "benefit_pam_karaoke", "title": "酒吧麦霸之夜", "summary": "帕姆唱出了精气神，酒吧的夜晚比以前热络了不少。", "kind": "mood", "value": 7 },
+      "ending": { "location": "Saloon", "cast": ["Pam", "Gus", "Penny", "Shane"], "prop": "karaoke_mic", "propDx": 1, "propDy": 0,
+        "lines": ["Pam|下面这首，献给年轻时候的我！|happy", "Penny|妈……你唱得真好听，我都不知道你会唱歌。|surprised", "Shane|……行吧，下一首我来。别笑。|neutral", "Gus|以后每个月都办一次！|happy"],
+        "art": "pam_karaoke" }
+    },
+    {
+      "id": "gus_festival", "npc": "Gus", "goal": "在镇广场办一场美食节",
+      "steps": ["定好了美食节的菜单", "跑遍全镇张罗食材", "在广场上搭起了摊位", "美食节热热闹闹地办起来了"],
+      "help": { "step": 2, "item": "(O)176", "amount": 5, "ask": "美食节的蛋饼不够蛋了，你能帮我凑 5 个鸡蛋吗？", "thanks": "有了这些蛋，蛋饼管够！到时候第一块给你。" },
+      "setback": { "title": "进货车在半道抛锚了", "prompt": "格斯订的一批牛奶和鸡蛋滞留在山外，如果不先补一点鸡蛋或周转金，摊位就要少两道招牌菜。", "rescueCost": 280, "rescueItem": "(O)176", "rescueAmount": 4, "delayNote": "格斯系紧围裙，连夜改了一版备选菜单。" },
+      "benefit": { "id": "benefit_gus_festival", "title": "广场的烟火气", "summary": "美食节让街坊们熟络起来，星之果实酒吧的好评传遍全谷。", "kind": "mood", "value": 10 },
+      "ending": { "location": "Town", "cast": ["Gus", "Pam", "Pierre", "Emily"], "prop": "food_stall", "propDx": 0, "propDy": -1,
+        "lines": ["Gus|来来来，刚出锅的，谁都不许客气！|happy", "Pam|格斯，这个炖菜我还要一碗。|happy", "Pierre|……好吧，比我店里的熟食好吃那么一点点。|neutral", "Emily|大家吃得这么开心，空气里都是好味道。|happy"],
+        "art": "gus_festival" }
+    },
+    {
+      "id": "linus_welcome", "npc": "Linus", "goal": "被镇上的人真正接纳",
+      "steps": ["鼓起勇气第一次去酒吧坐了坐", "在镇上有人主动跟他打了招呼", "刘易斯镇长请他参加镇民会", "和镇上的人坐在一起吃了顿饭"],
+      "help": { "step": 1, "item": "(O)372", "amount": 3, "ask": "我想请邻居们吃点东西，可我只会做海边的东西……你能帮我找 3 个蛤蜊吗？", "thanks": "谢谢你。有你在，我好像没那么怕了。" },
+      "setback": { "title": "林纳斯又想退回山里", "prompt": "他听说有几个人还在背后嘀咕，心里打起了退堂鼓，只差一点实在的鼓励或食材让他留下来。", "rescueCost": 200, "rescueItem": "(O)372", "rescueAmount": 2, "delayNote": "他悄悄把汤锅收进帐篷，又犹豫了好几天。" },
+      "benefit": { "id": "benefit_linus_welcome", "title": "山林与小镇的和解", "summary": "林纳斯不再只站在边缘张望，镇民之间的隔阂也融开了一块。", "kind": "friendship", "value": 25 },
+      "ending": { "location": "Town", "cast": ["Linus", "Lewis", "Marnie", "Gus"], "prop": "welcome_banner", "propDx": 0, "propDy": -1,
+        "lines": ["Lewis|大家安静一下。林纳斯一直都是我们镇上的一份子，以前是我们做得不够。|neutral", "Marnie|林纳斯，以后有空常来牧场坐坐。|happy", "Gus|这一桌的菜，林纳斯也出了力！|happy", "Linus|我……我不知道该说什么。谢谢大家。|sad"],
+        "art": "linus_welcome" }
+    },
+    {
+      "id": "emily_show", "npc": "Emily", "goal": "办一场自己的服装秀",
+      "steps": ["缝完了一整组新衣服", "说服海莉和莉亚来当模特", "在酒吧办了一场服装秀"],
+      "help": { "step": 1, "item": "(O)66", "amount": 1, "ask": "最后一件衣服还差一颗宝石做扣子……你能帮我找一颗紫水晶吗？", "thanks": "就是这个颜色！它会是整场秀最亮的一件。" },
+      "setback": { "title": "灯笼布景缠住了衣架", "prompt": "服装秀前两天，舞台边上的纱布被钩破了好几道口子，艾米丽正急着找毛料和染料补救。", "rescueCost": 260, "rescueItem": "(O)440", "rescueAmount": 2, "delayNote": "她拿针线抢修到半夜，只得把首秀延后一周。" },
+      "benefit": { "id": "benefit_emily_show", "title": "裁缝桌的亮色", "summary": "艾米丽的新衣设计成了酒吧话题，大家平时穿得也更鲜亮。", "kind": "mood", "value": 8 },
+      "ending": { "location": "Saloon", "cast": ["Emily", "Haley", "Leah", "Gus"], "prop": "clothes_rack", "propDx": 0, "propDy": -1,
+        "lines": ["Emily|欢迎来到我的第一场服装秀！每一件都是我亲手缝的。|happy", "Haley|姐，这件裙子……我能穿走吗？|surprised", "Leah|穿着它，我觉得自己像森林里的精灵。|happy", "Gus|酒吧今天成了秀场，真不赖！|happy"],
+        "art": "emily_show" }
+    },
+    {
+      "id": "willy_contest", "npc": "Willy", "goal": "办一场全镇的钓鱼大赛",
+      "steps": ["在镇上贴满了钓鱼大赛的告示", "准备好了奖杯和奖品", "在海边办了钓鱼大赛"],
+      "help": { "step": 1, "item": "(O)685", "amount": 20, "ask": "比赛那天要给每个人发鱼饵，你能帮我做 20 个鱼饵吗？", "thanks": "这么多鱼饵，够全镇的人钓上一整天了！" },
+      "setback": { "title": "大浪打湿了签到木箱", "prompt": "半夜涨潮漫上栈桥，威利分装好的参赛鱼饵全泡了水，正发愁赛前补不齐。", "rescueCost": 220, "rescueItem": "(O)685", "rescueAmount": 15, "delayNote": "老水手摇摇头，看着潮水把比赛日往后挪了一轮。" },
+      "benefit": { "id": "benefit_willy_contest", "title": "栈桥的渔汛热潮", "summary": "海边的钓鱼大赛成了老传统，镇上爱往码头跑的人多了一倍。", "kind": "economy", "value": 40 },
+      "ending": { "location": "Beach", "cast": ["Willy", "Elliott", "Pam", "Linus"], "prop": "TileSheets/Craftables@64,448,16,32", "propDx": 1, "propDy": 0,
+        "lines": ["Willy|比赛结束！今天钓得最大的，是……林纳斯！|happy", "Linus|我、我只是运气好。|surprised", "Elliott|大海今天对所有人都很慷慨。|happy", "Pam|明年我可不会再输了！|angry", "Willy|哈哈，明年这个时候，咱们再来比！|happy"],
+        "art": "willy_contest" }
+    },
+    {
+      "id": "robin_gazebo", "npc": "Robin", "goal": "在镇上搭一座花架凉亭",
+      "steps": ["画好了花架凉亭的设计图", "刘易斯镇长批准了", "备齐了木料", "花架凉亭在镇上搭好了"],
+      "help": { "step": 2, "item": "(O)709", "amount": 5, "ask": "凉亭的柱子得用硬木，你能帮我弄 5 块吗？", "thanks": "这几块硬木真结实，凉亭能用上一百年。" },
+      "setback": { "title": "主梁木料裂了一道纹", "prompt": "罗宾刨梁的时候发现最粗那根硬木里有暗裂，必须换料重搭，免得夏天下雨塌顶。", "rescueCost": 350, "rescueItem": "(O)709", "rescueAmount": 5, "delayNote": "她拿粉笔在裂缝上画了个叉，只得停工等新木料。" },
+      "benefit": { "id": "benefit_robin_gazebo", "title": "镇上的乘凉新角", "summary": "花架凉亭落成后，午后大伙儿常在亭下歇脚聊天。", "kind": "mood", "value": 9 },
+      "ending": { "location": "Town", "cast": ["Robin", "Demetrius", "Lewis", "Sebastian"], "prop": "LooseSprites/Cursors@540,1196,98,54", "propDx": 0, "propDy": -1,
+        "lines": ["Robin|大功告成！爬藤再长一长，夏天就能在底下乘凉了。|happy", "Lewis|这是镇上今年最好的一件事，谢谢你，罗宾。|happy", "Demetrius|结构很稳，我算过了。|neutral", "Sebastian|……还挺好看的，妈。|happy"],
+        "art": "robin_gazebo" }
+    },
+    {
+      "id": "shane_pepper_poppers", "npc": "Shane", "goal": "做出让格斯都点赞的辣味小菜",
+      "steps": ["翻出祖祖城老家的配方本子", "每天下班在厨房一遍遍试炸辣椒", "请格斯在酒吧角落试吃并定下火候", "在酒吧推了一晚辣味小吃特供"],
+      "help": { "step": 2, "item": "(O)206", "amount": 2, "ask": "我这回试菜把面糊搞砸了……你能先帮我带两份披萨垫垫肚子吗？今晚还得重炸一锅。", "thanks": "谢了，吃饱了我再去试一遍火候。" },
+      "setback": { "title": "新炸出来的那锅全焦了", "prompt": "谢恩走神烧焦了整锅辣味小吃，差点自己赌气不干了，带点吃的或补贴帮他稳住心态。", "rescueCost": 240, "rescueItem": "(O)206", "rescueAmount": 1, "delayNote": "他把围裙团成一团扔进水槽，好几天没再进厨房。" },
+      "benefit": { "id": "benefit_shane_pepper", "title": "酒吧夜宵新招牌", "summary": "格斯的菜单添了谢恩的手艺，他整个人也干劲足多了。", "kind": "mood", "value": 7 },
+      "ending": { "location": "Saloon", "cast": ["Shane", "Gus", "Marnie", "Jas"], "prop": "", "propDx": 0, "propDy": -1,
+        "lines": ["Shane|……别起哄，趁热吃。这是我按老方子改的辣味小菜。|neutral", "Gus|外酥里嫩，火候拿捏得比我上次还好！|happy", "Jas|虽然有点辣，可是好香呀！|happy", "Marnie|看到你肯这样用心，我真高兴。|happy"],
+        "art": "" },
+      "newJob": "晚上帮星之果实酒吧做几道招牌热菜", "newWage": 340
+    },
+    {
+      "id": "clint_weathervane", "npc": "Clint", "goal": "为镇上打一只铜风信鸡",
+      "steps": ["在工作台画出了风信鸡的展开图", "烧红熔炉试铸鸡冠和尾羽", "请罗宾帮忙算好屋顶支架角度", "把铜风信鸡安到了广场老屋顶上"],
+      "help": { "step": 1, "item": "(O)334", "amount": 4, "ask": "尾羽总觉得不够亮，你能帮我送 4 根铜锭来炉边吗？", "thanks": "这批铜色正！敲出来一定亮堂。" },
+      "setback": { "title": "风信鸡轴承卡死不动了", "prompt": "刚装上去试转时轴心咬死了，克林特闷着头差点把整件作品回炉，需要煤炭重新退火。", "rescueCost": 260, "rescueItem": "(O)382", "rescueAmount": 10, "delayNote": "铁匠铺半夜还亮着炉火，进度顺延了一周。" },
+      "benefit": { "id": "benefit_clint_weathervane", "title": "闪亮的广场风标", "summary": "铜风信鸡成了镇广场的新地标，克林特的手艺被大家挂在嘴边。", "kind": "economy", "value": 45 },
+      "ending": { "location": "Town", "cast": ["Clint", "Robin", "Lewis", "Willy"], "prop": "", "propDx": 0, "propDy": -1,
+        "lines": ["Clint|风吹过来……看，它转了！没白敲这半个月。|happy", "Robin|这转轴打磨得真滑溜，外行还以为是钟表匠做的。|surprised", "Lewis|明天大伙儿抬头就能看见风向，谢谢你，克林特。|happy", "Willy|海风一吹，连码头边都看得见那点铜光。|happy"],
+        "art": "" }
+    },
+    {
+      "id": "demetrius_field_guide", "npc": "Demetrius", "goal": "编一本星露谷野果与蘑菇图鉴",
+      "steps": ["按四季分好了山林采样点", "把野外采回来的标本一一压干编号", "请玛鲁帮忙整理配图与目录", "在山脚和大家分享了初版图鉴"],
+      "help": { "step": 2, "item": "(O)404", "amount": 3, "ask": "图鉴里秋冬季的普通蘑菇标本还缺几朵品相好的，你能帮我采 3 个吗？", "thanks": "菌盖完整得像画的一样，写进图鉴正合适。" },
+      "setback": { "title": "标本夹淋雨糊了页脚", "prompt": "山里突降阵雨，把德米特里厄斯的笔记墨迹晕开了半本，补送新鲜蘑菇能帮他更快复测。", "rescueCost": 240, "rescueItem": "(O)404", "rescueAmount": 2, "delayNote": "他推了推眼镜，决定按干燥度重新记录样本。" },
+      "benefit": { "id": "benefit_demetrius_guide", "title": "山野采集指南", "summary": "初版图鉴流传在镇民手里，大伙儿辨认野果蘑菇更拿手了。", "kind": "friendship", "value": 15 },
+      "ending": { "location": "Mountain", "cast": ["Demetrius", "Maru", "Linus", "Robin"], "prop": "", "propDx": 0, "propDy": -1,
+        "lines": ["Demetrius|各位请看，这是星露谷第一本实测采集图鉴的样书。|happy", "Maru|老爸连我标的水温附表也收进去了！|surprised", "Linus|你能记下留根不连拔的那一页，山林会谢你的。|happy", "Robin|总算不是只有你自己看得懂的草稿了。|happy"],
+        "art": "" }
+    },
+    {
+      "id": "alex_training_clinic", "npc": "Alex", "goal": "在海滩带大家练一次体能营",
+      "steps": ["在沙地上量好了折返跑的标线", "拉着山姆和海莉一起试做热身操", "在海滩带大家完成了夏日体能营"],
+      "help": { "step": 1, "item": "(O)194", "amount": 3, "ask": "训练营得给大伙儿备点加餐，你能帮我准备 3 份煎鸡蛋吗？高蛋白！", "thanks": "太棒了！有了这个，冲刺十趟都不带喘的。" },
+      "setback": { "title": "海风刮跑了所有标志桶", "prompt": "一大早一阵猛风把沙滩的训练标线吹得七零八落，亚历克斯一个人捡不过来。", "rescueCost": 220, "rescueItem": "(O)388", "rescueAmount": 12, "delayNote": "他只好先在客厅做深蹲等海风小一点。" },
+      "benefit": { "id": "benefit_alex_clinic", "title": "海滩晨练小队", "summary": "沙滩晨练的习惯留了下来，年轻人见面精力更充沛。", "kind": "mood", "value": 8 },
+      "ending": { "location": "Beach", "cast": ["Alex", "Sam", "Haley", "Evelyn"], "prop": "", "propDx": 0, "propDy": -1,
+        "lines": ["Alex|最后一组折返跑结束！大家今天都突破了自己的成绩！|happy", "Sam|呼……我腿快不是自己的了，不过还真挺爽的。|surprised", "Haley|算我陪练到位了吧？照片里可都拍着呢。|happy", "Evelyn|我的小伙子带着大家一起流汗，真像样。|happy"],
+        "art": "" }
+    },
+    {
+      "id": "sebastian_indie_game", "npc": "Sebastian", "goal": "做完自己的第一款独立文字小游戏",
+      "steps": ["在地下室敲定了世界观与分支脚本", "熬过调试期把存档系统修稳", "把试玩版带到山上请朋友们评测", "在夜晚把正式版传上了网络"],
+      "help": { "step": 2, "item": "(O)395", "amount": 3, "ask": "改到最后一个报错眼睛都要花了，能给我带 3 杯咖啡顶一顶吗？", "thanks": "救命咖啡……等我把这段代码推上去就请你们玩。" },
+      "setback": { "title": "硬盘坏道吞了一整章对话", "prompt": "电脑突然蓝屏，塞巴斯蒂安昨天写的脚本丢了一半，来点浓咖啡或者硬件补贴才扛得住重写。", "rescueCost": 300, "rescueItem": "(O)395", "rescueAmount": 2, "delayNote": "他拉上窗帘盯着黑屏发了半天呆，进度慢了下来。" },
+      "benefit": { "id": "benefit_sebastian_game", "title": "独立开发者的口碑", "summary": "小游戏在城里玩家圈拿到好评，塞巴斯蒂安接到更多远方单子。", "kind": "economy", "value": 60 },
+      "ending": { "location": "Mountain", "cast": ["Sebastian", "Sam", "Abigail", "Maru"], "prop": "", "propDx": 0, "propDy": -1,
+        "lines": ["Sebastian|……上传完了。第一次不用替别人改需求，这是我自己的游戏。|happy", "Abigail|那个地下城隐藏结局我刚刚打出来了！太酷了！|surprised", "Sam|配乐里我弹的那两段是不是也放进去了？|happy", "Maru|哥，看你这么有成就感，真替你开心。|happy"],
+        "art": "" },
+      "newJob": "专职接独立游戏和系统开发单子", "newWage": 520
+    },
+    {
+      "id": "elliott_poetry_night", "npc": "Elliott", "goal": "在酒吧办一场海风朗诗会",
+      "steps": ["写完一组关于潮汐与灯火的短诗", "说动格斯调暗酒吧后半场的灯光", "在星之果实酒吧办了朗诗夜"],
+      "help": { "step": 1, "item": "(O)348", "amount": 1, "ask": "朗诗会上总得备一瓶压场的红酒敬大家，你能帮我寻一瓶果酒吗？", "thanks": "这瓶酒的成色宛如海边暮色，万分感谢！" },
+      "setback": { "title": "海风吹散了誊抄好的诗页", "prompt": "木屋窗口没关严，几页手稿直接飘进了退潮的水洼里，艾利欧特急得直转圈。", "rescueCost": 250, "rescueItem": "(O)395", "rescueAmount": 2, "delayNote": "他只得坐在桌前把湿透的句子重新默写出来。" },
+      "benefit": { "id": "benefit_elliott_poetry", "title": "酒吧夜读沙龙", "summary": "朗诗夜大受欢迎，酒吧多了一份安静又雅致的晚间消遣。", "kind": "mood", "value": 7 },
+      "ending": { "location": "Saloon", "cast": ["Elliott", "Leah", "Gus", "Willy"], "prop": "", "propDx": 0, "propDy": -1,
+        "lines": ["Elliott|各位朋友，今晚不谈生计，只听海浪和几行短句。|happy", "Leah|读到老船灯那一段时，整个酒吧都安静下来了。|happy", "Willy|哈哈，我可没想过天天打交道的海也能写成这样。|surprised", "Gus|下次朗诗夜，吧台这边照样留茶水！|happy"],
+        "art": "" }
+    },
+    {
+      "id": "harvey_radio_log", "npc": "Harvey", "goal": "编完一套全谷无线电气象记录",
+      "steps": ["每天清晨记录山谷气压与风向", "校准了诊所楼上的无线电天线", "把半年的数据画成清晰的天气规律图", "在镇上和大家分享了实用气象表"],
+      "help": { "step": 2, "item": "(O)787", "amount": 1, "ask": "屋顶的发射机老掉电，你有空能帮我匀一个电池组吗？", "thanks": "太及时了，这下暴风雨天的信号也不会断。" },
+      "setback": { "title": "大风刮歪了楼顶接收天线", "prompt": "一场突来的山风把天线的支架吹歪了，收音里全是沙沙的噪音，得加点铜材固定。", "rescueCost": 280, "rescueItem": "(O)334", "rescueAmount": 2, "delayNote": "哈维爬上屋顶修了两次，图表只能推后汇总。" },
+      "benefit": { "id": "benefit_harvey_radio", "title": "山谷气象参考表", "summary": "大家干农活、出海前都爱问哈维的无线电预报。", "kind": "friendship", "value": 15 },
+      "ending": { "location": "Town", "cast": ["Harvey", "Maru", "Demetrius", "Willy"], "prop": "", "propDx": 0, "propDy": -1,
+        "lines": ["Harvey|大家看，这是我整理的山谷季风和雷雨周期记录。|happy", "Maru|天线信号稳定之后，连山里的湿度曲线都清清楚楚！|happy", "Willy|出海前看一眼你这张表，心里踏实不少。|happy", "Demetrius|很严谨的观测工作，医生。|neutral"],
+        "art": "" }
+    },
+    {
+      "id": "caroline_tea_tasting", "npc": "Caroline", "goal": "在镇广场办一次免费茶话会",
+      "steps": ["在阳光房采齐了今年最嫩的茶芽", "炒干揉捻装进小瓷罐里", "约好街坊邻里腾出一下午闲工夫", "在广场凉风下摆开了茶席"],
+      "help": { "step": 2, "item": "(O)340", "amount": 2, "ask": "我想给不爱喝苦茶的街坊备点蜂蜜茶，你能帮我找两罐蜂蜜吗？", "thanks": "这蜂蜜花香真好，配绿茶肯定顺口。" },
+      "setback": { "title": "新茶叶在烘锅里返潮了", "prompt": "梅雨气让刚封罐的新茶少了一半香味，得赶紧配些花蜜盖过涩味或补买茶具。", "rescueCost": 230, "rescueItem": "(O)340", "rescueAmount": 1, "delayNote": "卡洛琳把茶叶重新铺回竹筛晾晒，茶话会改期。" },
+      "benefit": { "id": "benefit_caroline_tea", "title": "午后茶香与邻里心", "summary": "镇广场多了一次轻松聚会，街坊彼此的摩擦也少了几分。", "kind": "mood", "value": 9 },
+      "ending": { "location": "Town", "cast": ["Caroline", "Jodi", "Evelyn", "Abigail"], "prop": "", "propDx": 0, "propDy": -1,
+        "lines": ["Caroline|茶都泡好了，今天大家什么烦心事都先放一边。|happy", "Jodi|这茶一入口，整个人都跟着松下来了。|happy", "Evelyn|好久没见大家这样坐在一块儿慢慢喝茶了。|happy", "Abigail|妈，还有那碟配茶的小点心吗？我帮着端过来。|happy"],
+        "art": "" }
+    },
+    {
+      "id": "pierre_harvest_tasting", "npc": "Pierre", "goal": "办一次本地时令农产试吃日",
+      "steps": ["盘点了各家农场当季最新鲜的作物", "在店门口搭起试吃摊位与价牌", "在广场请全镇免费试吃本地蔬果"],
+      "help": { "step": 1, "item": "(O)24", "amount": 4, "ask": "试吃台上最缺水灵灵的本地防风草，你能帮我送 4 根来吗？算我店里记账。", "thanks": "看看这成色！比外面超市冷柜里的强一百倍。" },
+      "setback": { "title": "货箱在仓库门口翻倒了", "prompt": "皮埃尔搬试吃篮时扭了一下腰，箱子撒了一地，蔬菜碰伤了不少，得补几份鲜菜。", "rescueCost": 240, "rescueItem": "(O)192", "rescueAmount": 4, "delayNote": "他捂着腰把货柜重新排过，试吃日推迟几天。" },
+      "benefit": { "id": "benefit_pierre_tasting", "title": "本地鲜货的招牌", "summary": "大家更认本地农产的品质，杂货店口碑稳住不少。", "kind": "economy", "value": 45 },
+      "ending": { "location": "Town", "cast": ["Pierre", "Caroline", "Lewis", "Gus"], "prop": "", "propDx": 0, "propDy": -1,
+        "lines": ["Pierre|各位乡亲尝尝看，这就是咱们山谷土地里长出来的味道！|happy", "Gus|这批土豆粉糯得很，回头店里都从你这儿进。|happy", "Lewis|让镇民亲口尝到本地收成，这比打十张广告都管用。|happy", "Caroline|瞧你笑得，今天终于不用老盯着账本发愁了。|happy"],
+        "art": "" }
+    },
+    {
+      "id": "marnie_wool_blankets", "npc": "Marnie", "goal": "给镇上织一批过冬用的羊毛毯",
+      "steps": ["把牧场剪下的羊毛洗净纺成线", "拉着艾米丽一块儿配色织花样", "把暖和的新毛毯送到乔治和潘妮家", "在广场晒出织好的最后一床花毯"],
+      "help": { "step": 2, "item": "(O)440", "amount": 3, "ask": "还差几条给孩子们织的小毛毯，你能帮我匀 3 团羊毛吗？", "thanks": "摸着真软和！乔治爷爷膝盖盖上肯定暖。" },
+      "setback": { "title": "旧织架断了一根木撑", "prompt": "玛妮赶工织毯子时老织机发出吱呀一声断了横梁，找点木头或修补钱就能当天接上。", "rescueCost": 220, "rescueItem": "(O)388", "rescueAmount": 15, "delayNote": "她只好先把毛线球收进筐里，等木架修好再织。" },
+      "benefit": { "id": "benefit_marnie_blankets", "title": "牧场的冬日暖意", "summary": "老人们和孩子都有了新毛毯，全镇对牧场的信赖更深了。", "kind": "friendship", "value": 20 },
+      "ending": { "location": "Town", "cast": ["Marnie", "Evelyn", "George", "Jas"], "prop": "", "propDx": 0, "propDy": -1,
+        "lines": ["Marnie|这几床毛毯都晒透太阳了，快试试暖不暖和！|happy", "George|哼……颜色倒挺顺眼，盖腿上确实挡风。|neutral", "Evelyn|玛妮手艺太巧了，我们家亚历克斯也羡慕呢。|happy", "Jas|我这床上面还有小羊的花纹！|happy"],
+        "art": "" }
+    },
+    {
+      "id": "jodi_family_cookbook", "npc": "Jodi", "goal": "把家传的手写食谱整理成册",
+      "steps": ["翻出橱柜底层泛黄的菜谱笔记", "拉着山姆和文森特重做一遍老菜", "请镇上几位主妇一起核对火候", "印出了装订整洁的家庭家常菜册子"],
+      "help": { "step": 2, "item": "(O)184", "amount": 2, "ask": "浓汤那一页的分量老记不准，你能帮我带两瓶牛奶让我再试一锅吗？", "thanks": "太感谢了，这下奶油汤的比例终于记实了。" },
+      "setback": { "title": "热汤溅脏了装订好的页角", "prompt": "文森特试吃时端碗太急，整碗汤扑在手抄原稿上，乔迪看着心疼，再送两份鸡蛋帮她重抄重煮。", "rescueCost": 210, "rescueItem": "(O)176", "rescueAmount": 4, "delayNote": "她叹着气把粘页一页页吹干，只好慢慢再补。" },
+      "benefit": { "id": "benefit_jodi_cookbook", "title": "传家的家常菜香", "summary": "邻居们互相抄走几页家常菜，乔迪也更有自己的生活节奏。", "kind": "mood", "value": 7 },
+      "ending": { "location": "Town", "cast": ["Jodi", "Sam", "Vincent", "Caroline"], "prop": "", "propDx": 0, "propDy": -1,
+        "lines": ["Jodi|终于装订成册了，以后山姆搬出去也能自己做出家里的味道。|happy", "Sam|妈，记得把烤饼干那一页折个角！|happy", "Vincent|这一页是我画的煎蛋！|happy", "Caroline|快借我抄两道，改天我回家也做给阿比尝尝。|happy"],
+        "art": "" }
+    },
+    {
+      "id": "kent_woodcarving", "npc": "Kent", "fromYear": 2, "goal": "借木雕安稳度过睡不着的夜",
+      "steps": ["挑出几块纹理顺直的老树桩", "在森林安静处试着用刻刀修出雏形", "雕出一组送给家人和朋友的小木鸟"],
+      "help": { "step": 1, "item": "(O)709", "amount": 3, "ask": "普通松木太软容易崩口，你能帮我找 3 块硬木练手吗？", "thanks": "分量沉手，刻起来心里反而定下来了。" },
+      "setback": { "title": "雨夜旧梦让他停了半月刻刀", "prompt": "肯特连续几晚被雷声惊醒，手指发僵不敢碰刀，带一点热食或硬木料陪他聊两句能稳下来。", "rescueCost": 250, "rescueItem": "(O)709", "rescueAmount": 2, "delayNote": "他把半成品搁在窗台上，缓了一阵才重新拾起来。" },
+      "benefit": { "id": "benefit_kent_woodcarving", "title": "林间静下来的刻刀", "summary": "木雕帮肯特找到了排解压力的去处，家里的气氛温和了许多。", "kind": "mood", "value": 8 },
+      "ending": { "location": "Forest", "cast": ["Kent", "Jodi", "Sam", "Vincent"], "prop": "", "propDx": 0, "propDy": -1,
+        "lines": ["Kent|这几只小木鸟不算多精致……可我刻它们的时候，脑子第一次这么安静。|happy", "Jodi|你看这羽毛的纹路，比商店里买的有温度多了。|happy", "Vincent|爸爸，这只圆滚滚的归我！我要放床头。|happy", "Sam|谢了，爸。以后夜里睡不着，我陪你在客厅坐会儿。|happy"],
+        "art": "" }
+    },
+    {
+      "id": "evelyn_seed_swap", "npc": "Evelyn", "goal": "在广场花坛办一次花种交换会",
+      "steps": ["收集并晒干花坛里留下的花籽", "用牛皮纸折成一个个小种子袋", "在镇广场边上摆起花种交换小桌"],
+      "help": { "step": 1, "item": "(O)591", "amount": 3, "ask": "花坛边的郁金香今年留种不多，你能帮我采 3 朵郁金香来补种吗？", "thanks": "颜色这么鲜亮，收到种子的人一定会开心的。" },
+      "setback": { "title": "野鸽子啄翻了两袋花籽", "prompt": "刚晾在长椅上的纸袋被几只馋嘴鸟啄破，好几类花籽混在了一块儿。", "rescueCost": 180, "rescueItem": "(O)597", "rescueAmount": 2, "delayNote": "老奶奶戴着老花镜一粒粒挑分，耽搁了几日。" },
+      "benefit": { "id": "benefit_evelyn_seeds", "title": "满镇盛开的花圃", "summary": "家家窗台都种上了交换来的新花，全镇街角更赏心悦目。", "kind": "mood", "value": 8 },
+      "ending": { "location": "Town", "cast": ["Evelyn", "George", "Haley", "Penny"], "prop": "", "propDx": 0, "propDy": -1,
+        "lines": ["Evelyn|大家都挑一包喜欢的花籽拿回去种吧，明年春天镇上就会更漂亮。|happy", "George|哼，别挑那些招蜜蜂太厉害的，省得嗡嗡吵。|neutral", "Haley|奶奶包的小纸袋比百货店还精致！|happy", "Penny|我带回教室窗口种两盆，让孩子们每天看着它发芽。|happy"],
+        "art": "" }
+    },
+    {
+      "id": "george_bench_repair", "npc": "George", "goal": "把广场几条老长椅修整翻新",
+      "steps": ["一一摸清楚广场每条长椅哪儿松动", "叫上亚历克斯和威利搭手紧好螺丝", "重新刷上一层亮堂的清漆"],
+      "help": { "step": 1, "item": "(O)388", "amount": 15, "ask": "广场东边那条长椅的座板朽了两根，你能帮我找 15 块木头吗？别跟人说是我要修。", "thanks": "硬朗！这回坐上去不会再嘎吱响了。" },
+      "setback": { "title": "旧钉子生锈咬断在木槽里", "prompt": "拆旧条时几颗铁钉断在横梁里拔不出来，乔治气得差点收工，补两根铁锭或木工费就能弄妥。", "rescueCost": 220, "rescueItem": "(O)335", "rescueAmount": 1, "delayNote": "老爷子对着木槽生了几天闷气，只好等借来钳子再说。" },
+      "benefit": { "id": "benefit_george_benches", "title": "稳当的镇广场长椅", "summary": "镇上每条长椅都刷得干干净净，老少路过歇脚更踏实。", "kind": "friendship", "value": 15 },
+      "ending": { "location": "Town", "cast": ["George", "Evelyn", "Alex", "Lewis"], "prop": "", "propDx": 0, "propDy": -1,
+        "lines": ["George|坐上去试试！哪条还敢晃，算我白干这么多年木工活。|happy", "Evelyn|我早说过老头子手上的功夫一点没丢。|happy", "Alex|爷爷，下回我直接帮你扛木板，省得你费劲。|happy", "Lewis|真精神，广场一下子体面了好多。|happy"],
+        "art": "" }
+    },
+    {
+      "id": "lewis_town_chronicle", "npc": "Lewis", "goal": "把镇上的老档案重新编号归档",
+      "steps": ["清出镇长宅地下室积灰的铁皮箱", "把建镇以来的日记和地契按年排好", "送到图书馆交给大家一起翻阅"],
+      "help": { "step": 1, "item": "(O)330", "amount": 4, "ask": "我想按老印章样式补几个泥封样本，你能帮我挖 4 块粘土吗？", "thanks": "黏性刚好，印出来的镇徽清清楚楚。" },
+      "setback": { "title": "虫蛀坏了一叠早年收据", "prompt": "开箱时发现一叠老镇史册子受潮虫蛀，必须补一点粘土防潮封存并请人帮手修复。", "rescueCost": 250, "rescueItem": "(O)330", "rescueAmount": 3, "delayNote": "刘易斯摘下帽子苦笑，放缓了整理速度。" },
+      "benefit": { "id": "benefit_lewis_chronicle", "title": "清明的镇史档案", "summary": "小镇过往的来龙去脉重新排清，镇民对小镇的归属感更强。", "kind": "friendship", "value": 15 },
+      "ending": { "location": "ArchaeologyHouse", "cast": ["Lewis", "Gunther", "Robin", "Marnie"], "prop": "", "propDx": 0, "propDy": -1,
+        "lines": ["Lewis|从建镇第一年的开荒记录到去年秋收，全编好目录放在这儿了。|happy", "Gunther|这一套档案补齐了博物馆最重要的一段地方史！|happy", "Robin|我还在这儿翻到了我爷爷当年批的木料单呢。|surprised", "Marnie|以后大家想查镇上的老事，都有地方可寻了。|happy"],
+        "art": "" }
+    },
+    {
+      "id": "jas_storybook", "npc": "Jas", "goal": "自己画完一本森林小动物图画书",
+      "steps": ["在草坪上观察兔子松鼠并打好草稿", "用彩铅给每一页画满背景和对话", "请佩妮老师帮忙装订好书脊", "在森林草地上念给大家听"],
+      "help": { "step": 2, "item": "(O)593", "amount": 2, "ask": "我想要花瓣给封面染出夏天亮亮的颜色，你能帮我采 2 朵夏季亮片花吗？", "thanks": "哇！涂在封面上真像会发光一样！" },
+      "ending": { "location": "Forest", "cast": ["Jas", "Penny", "Shane", "Vincent"], "prop": "", "propDx": 0, "propDy": -1,
+        "lines": ["Jas|大家坐好啦……我要念我的《住在橡树洞里的小刺猬》了。|happy", "Penny|贾斯自己编的故事，连标点都写得特别认真呢。|happy", "Shane|……听着比我念的好多了。回头借我再看一遍。|happy", "Vincent|下一本画一条会跳绳的大恐龙好不好！|surprised"],
+        "art": "" }
+    },
+    {
+      "id": "vincent_bug_atlas", "npc": "Vincent", "goal": "画完一本小镇甲虫观察本",
+      "steps": ["带着小网兜在森林和山脚记下甲虫样子", "照着捉到的甲虫在作业本背面画大爪子", "跑去请教佩妮老师和德米特里厄斯叔叔认名字"],
+      "help": { "step": 1, "item": "(O)408", "amount": 2, "ask": "书上说甲虫喜欢在树根底下找吃的，你能给我 2 颗榛子做诱饵吗？", "thanks": "太好啦！我一定能看见最大的那种大角甲虫。" },
+      "ending": { "location": "Forest", "cast": ["Vincent", "Penny", "Jas", "Sam"], "prop": "", "propDx": 0, "propDy": -1,
+        "lines": ["Vincent|看！每一页我都画得一模一样，这只背上还有花纹！|happy", "Sam|厉害啊小子，不过这次别把真的甲虫塞我衣柜里了。|surprised", "Penny|全都是你自己在野外耐心蹲着观察来的，老师为你骄傲。|happy", "Jas|这一页的锹形虫……画得比以前整齐多啦。|happy"],
+        "art": "" }
+    },
+    {
+      "id": "wizard_star_chart", "npc": "Wizard", "goal": "绘制一幅跨越山谷星象的秘法星图",
+      "steps": ["在夜间高塔记录四季星辰移位", "研墨调制显星光的秘法墨水", "在森林林间展开星图完成校对"],
+      "help": { "step": 1, "item": "(O)84", "amount": 2, "ask": "星辰颜料需要极寒的结晶定色，你能取来 2 颗泪晶吗？", "thanks": "正是这股澄澈之气。星轨不再偏移了。" },
+      "setback": { "title": "秘法星尘在雷雨夜受扰", "prompt": "暴风雨震动了星盘，高塔绘制好的东侧星轨一片模糊，需要泪晶重新稳固灵墨。", "rescueCost": 350, "rescueItem": "(O)84", "rescueAmount": 1, "delayNote": "法师合上星图，等待下一轮新月重新测算。" },
+      "benefit": { "id": "benefit_wizard_chart", "title": "星轨静默的护佑", "summary": "星图完成后，山林间的夜风似乎多了几分宁静祥和。", "kind": "mood", "value": 8 },
+      "ending": { "location": "Forest", "cast": ["Wizard", "Linus", "Emily", "Abigail"], "prop": "", "propDx": 0, "propDy": -1,
+        "lines": ["Wizard|星图已成。整个星露谷上空的季节轨迹，已悉数落于纸端。|neutral", "Linus|山上的夜空从来不骗人，你画得和风声一样准。|happy", "Emily|这上面流动的蓝光，真像梦里见过的星河。|surprised", "Abigail|酷毙了！能借我看看山谷北边那颗最亮的星是什么吗？|happy"],
+        "art": "" }
+    },
+    {
+      "id": "krobus_shadow_bakery", "npc": "Krobus", "goal": "试着烤出地面人也会喜欢的甜饼干",
+      "steps": ["照着管道飘下来的纸条抄下基础配方", "用黑甘草和蜂蜜反复调淡苦味", "托农夫带出去给镇上的朋友们试吃", "鼓起勇气在林边夜风里听大家的回信"],
+      "help": { "step": 2, "item": "(O)340", "amount": 2, "ask": "我、我做的第一批有点苦……人类是不是喜欢加一点蜂蜜进去？你能帮我找 2 罐吗？", "thanks": "太好了！这一次烤出来的味道连我自己都想多尝一口。" },
+      "ending": { "location": "Forest", "cast": ["Krobus", "Linus", "Wizard", "Dwarf"], "prop": "", "propDx": 0, "propDy": -1,
+        "lines": ["Krobus|原、原来人类也真的喜欢带一点点甜的甘草饼干……|happy", "Linus|烤得脆脆的，配热茶刚好，大家都很喜欢。|happy", "Wizard|影之族能愿意向地面伸出一点善意，是值得记下的事。|neutral", "Dwarf|哼，勉强算过得去吧，下次记得少烤焦一点边角。|happy"],
+        "art": "" }
+    },
+    {
+      "id": "dwarf_surface_glossary", "npc": "Dwarf", "goal": "编一本矮人语和地面语对照小词典",
+      "steps": ["在矿洞摊位旁边偷偷记下地面人常说的话", "对照矮人古老石碑上的词汇标出读音", "用矿石粉压印出第一本小册子"],
+      "help": { "step": 1, "item": "(O)86", "amount": 2, "ask": "压印字块需要几颗耐磨的火成晶石……地球水晶就行，你能拿 2 个来换吗？", "thanks": "就是这种石头！这下词条不会磨花了。" },
+      "ending": { "location": "Mountain", "cast": ["Dwarf", "Maru", "Demetrius", "Krobus"], "prop": "", "propDx": 0, "propDy": -1,
+        "lines": ["Dwarf|拿好了！以后别再只会比手画脚了，按这上面的读就行。|happy", "Demetrius|惊人的语言对照资料！这能补上好多历史空白。|surprised", "Maru|每个词旁边还画了小矿镐当插图，真可爱。|happy", "Krobus|……你把「你好」写对了，我代地下谢谢你。|neutral"],
+        "art": "" }
+    },
+    {
+      "id": "sandy_desert_bouquet", "npc": "Sandy", "goal": "用沙漠干花扎一组礼物寄回星露谷",
+      "steps": ["在沙丘边采集颜色最鲜艳的仙人掌花", "用细麻绳把干花绑成一束束不枯的小花束", "借大巴车带回镇广场分送给老朋友们"],
+      "help": { "step": 1, "item": "(O)90", "amount": 3, "ask": "店外那片今天花苞少，你能进沙漠里帮我挑 3 个漂亮的仙人掌果吗？", "thanks": "色泽太正啦！艾米丽看见肯定眼睛一亮。" },
+      "ending": { "location": "Town", "cast": ["Sandy", "Emily", "Haley", "Evelyn"], "prop": "", "propDx": 0, "propDy": -1,
+        "lines": ["Sandy|我搭早班车回来一趟，把沙漠晒干的花都带来给你们啦！|happy", "Emily|我就知道你会选这种暖橘色！整个广场都亮起来了。|happy", "Haley|沙漠也能开出这么好看的花？我要拿一束摆客厅！|surprised", "Evelyn|真谢谢你，远道回来还惦记着我们这些老家伙。|happy"],
+        "art": "" }
+    },
+    {
+      "id": "leo_feather_collection", "npc": "Leo", "goal": "做一本海岛与山谷的鸟羽自然笔记",
+      "steps": ["沿着树林小径捡齐山谷里掉落的彩羽", "把姜岛带来的一撮旧羽毛一起夹进硬纸本", "请莱纳斯和潘妮老师帮忙写上鸟儿名字"],
+      "help": { "step": 1, "item": "(O)88", "amount": 2, "ask": "鸟儿朋友们闻到家乡的椰子味才肯飞近点……你能给我找 2 个椰子吗？", "thanks": "咕！这个味道让它们不怕生啦，谢谢！" },
+      "ending": { "location": "Mountain", "cast": ["Leo", "Linus", "Penny", "Jas"], "prop": "", "propDx": 0, "propDy": -1,
+        "lines": ["Leo|看……这边的山雀和海岛的鹦鹉，羽毛在太阳底下都会发光。|happy", "Linus|风把两片天空吹到同一个本子里了。你做得真好。|happy", "Penny|利奥认得出的鸟叫声，比镇上任何书里写的都多呢。|happy", "Jas|这一根蓝色的，像不像一只会飞的小宝石！|surprised"],
+        "art": "" }
+    }
+  ]
+}

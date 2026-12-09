@@ -1,0 +1,20 @@
+{
+  "id": "desert_festival",
+  "name": "沙漠节",
+  "priority": 10,
+  "detection": {
+    "season": "spring",
+    "day": 15,
+    "matchAnyDate": false,
+    "passiveFestival": true,
+    "passiveFestivalId": "DesertFestival",
+    "locations": [
+      "DesertFestival"
+    ]
+  },
+  "gossip": {
+    "summary": "春天的卡利科沙漠节连续办了三天，小摊、赛车、头骨山洞挑战和艾米丽的穿搭帐篷热闹得停不下来。",
+    "chat": "沙漠节上谁换了最出人意料的造型，大家还在津津乐道。",
+    "promptDays": 2
+  }
+}

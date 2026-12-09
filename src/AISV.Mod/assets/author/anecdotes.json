@@ -1,0 +1,582 @@
+{
+  "_说明": "作者轶事的全部内容都在这个文件里，换成你自己的就行，不用改代码。文字可以直接写一串（所有语言都用它），也可以按语言写 {\"zh\": \"…\", \"en\": \"…\"}，缺的语言依次用英文、中文。图片写 mod 文件夹里的相对路径（比如 assets/author/notes/talk.png），PNG 格式，不写就不放图。问答：asker 是村民的英文内部名，answer 是正确选项的序号（从 0 数），reward 是带类型的物品 ID（如 (O)395），qty 是数量，note 是答案所在手记的 id。已经答对过的题按 id 记，改题目时换一个新 id 玩家才能再答。",
+  "author": {
+    "name": {
+      "zh": "远古牛哥",
+      "en": "Yuangu Niuge"
+    },
+    "avatar": "",
+    "intro": {
+      "zh": "远古牛哥，《AI星露谷》的作者，平时做独立游戏。这个 mod 一直免费；想让大家接上自己的 AI 接口，就能打开星露谷和村民真聊天。",
+      "en": "Yuangu Niuge (远古牛哥), author of AI Stardew Valley, makes indie games. This mod has always been free; connect your own AI API and open Stardew to simply have real conversations with the villagers.",
+      "de": "Yuangu Niuge (远古牛哥), Autor von AI Stardew Valley, macht Indie-Spiele. Diese Mod war immer kostenlos; schließe einfach deine eigene KI-API an, öffne Stardew und sprich echt mit den Dorfbewohnern.",
+      "es": "Yuangu Niuge (远古牛哥), autor de AI Stardew Valley, hace juegos independientes. Este mod siempre ha sido gratis; conecta tu propia API de IA y abre Stardew para charlar de verdad con los vecinos.",
+      "fr": "Yuangu Niuge (远古牛哥), auteur d'AI Stardew Valley, fait des jeux indépendants. Ce mod a toujours été gratuit ; branchez votre propre API d'IA et ouvrez Stardew pour parler vraiment avec les villageois.",
+      "hu": "Yuangu Niuge (远古牛哥), az AI Stardew Valley szerzője, indie játékokat készít. Ez a mod mindig ingyenes volt; csatlakoztasd a saját MI API-dat, és beszélgess valóban a falusiakkal a Stardew-ban.",
+      "it": "Yuangu Niuge (远古牛哥), autore di AI Stardew Valley, fa giochi indie. Questa mod è sempre stata gratuita; collega la tua API IA e apri Stardew per chiacchierare davvero con gli abitanti.",
+      "ja": "远古牛哥（ユエングー・ニウゴー）、『AI星露谷』の作者で、ふだんはインディーゲームを作っています。このMODはずっと無料。自分のAI APIをつないで、スターデューを開けば村人と本当に話せます。",
+      "ko": "远古牛哥(위안구뉴거), 『AI 스타듀밸리』의 작가로 평소엔 인디 게임을 만듭니다. 이 모드는 처음부터 무료였고, 자신의 AI API를 연결해 스타듀를 켜면 주민들과 진짜로 대화할 수 있어요.",
+      "pt": "Yuangu Niuge (远古牛哥), autor do AI Stardew Valley, faz jogos indie. Este mod sempre foi gratuito; conecte sua própria API de IA e abra o Stardew para conversar de verdade com os moradores.",
+      "ru": "Юаньгу Нюгэ (远古牛哥), автор AI Stardew Valley, делает инди-игры. Этот мод всегда был бесплатным; подключите свой API ИИ, откройте Stardew и просто по-настоящему болтайте с жителями.",
+      "tr": "Yuangu Niuge (远古牛哥), AI Stardew Valley'nin yazarı, bağımsız oyunlar yapıyor. Bu mod hep ücretsizdi; kendi yapay zekâ API'nizi bağlayıp Stardew'u açın ve köylülerle gerçekten sohbet edin."
+    }
+  },
+  "notes": [
+    {
+      "id": "nexus",
+      "title": {
+        "zh": "从 N 网起步",
+        "en": "It started on Nexus",
+        "de": "Angefangen auf Nexus",
+        "es": "Empezó en Nexus",
+        "fr": "Tout a commencé sur Nexus",
+        "hu": "A Nexuson kezdődött",
+        "it": "Tutto è iniziato su Nexus",
+        "ja": "始まりはNexus",
+        "ko": "넥서스에서 시작",
+        "pt": "Começou no Nexus",
+        "ru": "Всё началось на Nexus",
+        "tr": "Nexus'ta başladı"
+      },
+      "body": {
+        "zh": "2026 年 1 月，AI 私聊、AI 群聊、AI 社区这些点子，最早出现在作者发到 N 网的 mod 里（尾号 41031）。现在的《AI星露谷》就是从那里长出来的。",
+        "en": "In January 2026, ideas like AI private chat, AI group chat, and the AI community first appeared in a mod the author posted on Nexus Mods (ID 41031). Today's AI Stardew Valley grew out of it.",
+        "de": "Im Januar 2026 tauchten Ideen wie KI-Privatchat, KI-Gruppenchat und die KI-Gemeinschaft zuerst in einer Mod auf, die der Autor auf Nexus Mods veröffentlichte (ID 41031). Daraus ist das heutige AI Stardew Valley gewachsen.",
+        "es": "En enero de 2026, ideas como el chat privado con IA, el chat de grupo con IA y la comunidad con IA aparecieron por primera vez en un mod que el autor publicó en Nexus Mods (ID 41031). De ahí creció el AI Stardew Valley de hoy.",
+        "fr": "En janvier 2026, des idées comme le chat privé avec l'IA, le chat de groupe et la communauté IA sont apparues dans un mod publié par l'auteur sur Nexus Mods (ID 41031). L'AI Stardew Valley d'aujourd'hui en est issu.",
+        "hu": "2026 januárjában az MI-s privát csevegés, csoportos csevegés és MI-közösség ötlete először egy, a szerző által a Nexus Modsra feltöltött modban jelent meg (azonosító: 41031). Ebből nőtt ki a mai AI Stardew Valley.",
+        "it": "A gennaio 2026 idee come la chat privata con l'IA, la chat di gruppo e la comunità IA sono comparse per la prima volta in una mod pubblicata dall'autore su Nexus Mods (ID 41031). L'AI Stardew Valley di oggi è cresciuto da lì.",
+        "ja": "2026年1月、AI個別チャット・AIグループチャット・AIコミュニティといったアイデアが、作者がNexus Modsに公開したMOD（ID 41031）に初めて登場しました。今の『AI星露谷』はそこから育ったものです。",
+        "ko": "2026년 1월, AI 개인 대화·AI 단체 대화·AI 커뮤니티 같은 아이디어는 작가가 Nexus Mods에 올린 모드(ID 41031)에서 처음 나왔습니다. 지금의 『AI 스타듀밸리』는 거기서 자라났어요.",
+        "pt": "Em janeiro de 2026, ideias como chat privado com IA, chat em grupo e a comunidade com IA apareceram pela primeira vez num mod que o autor publicou no Nexus Mods (ID 41031). O AI Stardew Valley de hoje nasceu dali.",
+        "ru": "В январе 2026 года идеи вроде личных чатов с ИИ, группового чата и ИИ-сообщества впервые появились в моде, который автор выложил на Nexus Mods (ID 41031). Из него и вырос нынешний AI Stardew Valley.",
+        "tr": "Ocak 2026'da yapay zekâyla özel sohbet, grup sohbeti ve yapay zekâ topluluğu gibi fikirler ilk kez yazarın Nexus Mods'a yüklediği bir modda ortaya çıktı (ID 41031). Bugünkü AI Stardew Valley oradan büyüdü."
+      },
+      "image": ""
+    },
+    {
+      "id": "rewrite",
+      "title": {
+        "zh": "推倒重来",
+        "en": "Starting over",
+        "de": "Neu angefangen",
+        "es": "Empezar de cero",
+        "fr": "Repartir de zéro",
+        "hu": "Újrakezdés",
+        "it": "Ripartire da zero",
+        "ja": "一から作り直し",
+        "ko": "처음부터 다시",
+        "pt": "Recomeçar do zero",
+        "ru": "С чистого листа",
+        "tr": "Sıfırdan başlamak"
+      },
+      "body": {
+        "zh": "2026 年 11 月 6 日，整个项目推倒重写：规则、记忆、八卦这些都拆成能单独测试的小块，游戏里看到的界面也一样样补了回来。",
+        "en": "On November 6, 2026, the whole project was rewritten from scratch: rules, memories, and gossip were split into small pieces that can each be tested, and the in-game screens were brought back one by one.",
+        "de": "Am 6. November 2026 wurde das ganze Projekt neu geschrieben: Regeln, Erinnerungen und Klatsch wurden in kleine, einzeln testbare Teile zerlegt, und die Bildschirme im Spiel kamen nach und nach zurück.",
+        "es": "El 6 de noviembre de 2026 se reescribió todo el proyecto: reglas, recuerdos y rumores se separaron en piezas pequeñas que se pueden probar por separado, y las pantallas del juego volvieron una a una.",
+        "fr": "Le 6 novembre 2026, tout le projet a été réécrit : règles, souvenirs et rumeurs découpés en petites pièces testables séparément, et les écrans du jeu sont revenus un à un.",
+        "hu": "2026. november 6-án az egész projektet újraírták: a szabályokat, emlékeket és pletykákat külön tesztelhető kis részekre bontották, a játékbeli képernyők pedig egyenként tértek vissza.",
+        "it": "Il 6 novembre 2026 l'intero progetto è stato riscritto: regole, ricordi e pettegolezzi divisi in piccoli pezzi testabili uno per uno, e le schermate del gioco sono tornate una alla volta.",
+        "ja": "2026年11月6日、プロジェクト全体を作り直しました。ルール・記憶・うわさを一つずつテストできる小さな部品に分け、ゲーム内の画面も一つずつ戻していきました。",
+        "ko": "2026년 11월 6일, 프로젝트 전체를 새로 짰습니다. 규칙·기억·소문을 따로 테스트할 수 있는 작은 조각으로 나누고, 게임 속 화면도 하나씩 되살렸어요.",
+        "pt": "Em 6 de novembro de 2026 o projeto inteiro foi reescrito: regras, memórias e fofocas viraram pecinhas que dá pra testar separadamente, e as telas do jogo voltaram uma por uma.",
+        "ru": "6 ноября 2026 года весь проект переписали заново: правила, воспоминания и сплетни разделили на небольшие части, которые можно тестировать по отдельности, а экраны в игре вернули один за другим.",
+        "tr": "6 Kasım 2026'da bütün proje baştan yazıldı: kurallar, anılar ve dedikodular ayrı ayrı test edilebilen küçük parçalara bölündü, oyun içi ekranlar da tek tek geri geldi."
+      },
+      "image": ""
+    },
+    {
+      "id": "languages",
+      "title": {
+        "zh": "十二种语言",
+        "en": "Twelve languages",
+        "de": "Zwölf Sprachen",
+        "es": "Doce idiomas",
+        "fr": "Douze langues",
+        "hu": "Tizenkét nyelv",
+        "it": "Dodici lingue",
+        "ja": "12の言語",
+        "ko": "12개 언어",
+        "pt": "Doze idiomas",
+        "ru": "Двенадцать языков",
+        "tr": "On iki dil"
+      },
+      "body": {
+        "zh": "重写后第二天，界面全部重做，同时支持 12 种语言。之后每加一个玩法，12 种语言的说明都一起补上。",
+        "en": "The day after the rewrite, the whole interface was redone with support for 12 languages. Every new feature since then comes with notes in all 12.",
+        "de": "Am Tag nach dem Neuschreiben wurde die ganze Oberfläche neu gemacht, mit 12 Sprachen. Seitdem kommt jede neue Funktion mit Erklärungen in allen 12.",
+        "es": "Al día siguiente de la reescritura se rehízo toda la interfaz, con 12 idiomas. Desde entonces, cada función nueva trae sus explicaciones en los 12.",
+        "fr": "Le lendemain de la réécriture, toute l'interface a été refaite, en 12 langues. Depuis, chaque nouveauté arrive avec ses explications dans les 12.",
+        "hu": "Az újraírás másnapján az egész felületet újracsinálták, 12 nyelven. Azóta minden új funkció mind a 12 nyelven kap leírást.",
+        "it": "Il giorno dopo la riscrittura l'interfaccia è stata rifatta, in 12 lingue. Da allora ogni novità arriva con le spiegazioni in tutte e 12.",
+        "ja": "作り直した翌日、画面をすべて作り直して12言語に対応しました。それ以来、新しい遊びを足すたびに12言語の説明も一緒に用意しています。",
+        "ko": "다시 짠 다음 날 화면을 전부 새로 만들면서 12개 언어를 지원했습니다. 그 뒤로 새 기능마다 12개 언어 설명을 함께 붙이고 있어요.",
+        "pt": "No dia seguinte à reescrita, a interface inteira foi refeita com 12 idiomas. Desde então, cada novidade vem com explicação nos 12.",
+        "ru": "На следующий день после переписывания весь интерфейс переделали с поддержкой 12 языков. С тех пор каждая новая функция выходит с описанием на всех 12.",
+        "tr": "Yeniden yazımın ertesi günü bütün arayüz 12 dil desteğiyle yenilendi. O günden beri her yeni özellik 12 dilde açıklamayla geliyor."
+      },
+      "image": "assets/author/notes/languages.png"
+    },
+    {
+      "id": "friends",
+      "title": {
+        "zh": "老乡们的点子",
+        "en": "Ideas from friends",
+        "de": "Ideen von Freunden",
+        "es": "Ideas de amigos",
+        "fr": "Les idées des amis",
+        "hu": "Barátok ötletei",
+        "it": "Le idee degli amici",
+        "ja": "仲間のアイデア",
+        "ko": "동료들의 아이디어",
+        "pt": "Ideias dos amigos",
+        "ru": "Идеи друзей",
+        "tr": "Arkadaşların fikirleri"
+      },
+      "body": {
+        "zh": "向村民赊账、在委托板上发委托、配偶自己干农活、把皮埃尔挤兑破产……不少玩法是玩家朋友们提的。他们的名字都在 手机 > 致谢 里。",
+        "en": "Buying on credit from villagers, posting requests on the board, spouses farming on their own, running Pierre out of business... many features were suggested by players and friends. Their names are in Phone > Thanks.",
+        "de": "Bei Dorfbewohnern anschreiben, Aufträge ans Brett hängen, Ehepartner, die selbst den Hof bestellen, Pierre aus dem Geschäft drängen … viele Funktionen kamen von befreundeten Spielern. Ihre Namen stehen unter Handy > Danke.",
+        "es": "Fiar a los vecinos, publicar encargos en el tablón, cónyuges que trabajan la granja solos, arruinar a Pierre… muchas funciones las propusieron jugadores amigos. Sus nombres están en Teléfono > Agradecimientos.",
+        "fr": "Acheter à crédit aux villageois, poster des requêtes, un conjoint qui s'occupe seul de la ferme, ruiner Pierre… beaucoup d'idées viennent de joueurs amis. Leurs noms sont dans Téléphone > Remerciements.",
+        "hu": "Hitelre vásárlás a falusiaktól, megbízások a táblán, házastárs, aki magától gazdálkodik, Pierre csődbe juttatása… sok ötlet játékostársaktól és barátoktól jött. A nevük a Telefon > Köszönet menüben van.",
+        "it": "Comprare a credito dagli abitanti, appendere richieste in bacheca, coniugi che lavorano la fattoria da soli, mandare in rovina Pierre… molte idee vengono da giocatori e amici. I loro nomi sono in Telefono > Ringraziamenti.",
+        "ja": "村人へのツケ払い、依頼板への依頼、配偶者が自分で畑仕事、ピエールを倒産に追い込む……多くの遊びはプレイヤーの仲間たちの提案です。名前は スマホ > 謝辞 に載っています。",
+        "ko": "주민에게 외상하기, 의뢰판에 의뢰 올리기, 배우자가 알아서 농사짓기, 피에르를 파산시키기… 많은 기능이 플레이어 친구들의 제안이었어요. 이름은 휴대폰 > 감사의 말에 있습니다.",
+        "pt": "Comprar fiado dos moradores, pôr pedidos no quadro, cônjuge cuidando da fazenda sozinho, quebrar o Pierre… muitas ideias vieram de jogadores amigos. Os nomes deles estão em Celular > Agradecimentos.",
+        "ru": "Брать в долг у жителей, вешать заказы на доску, супруг, который сам работает на ферме, разорить Пьера… многие идеи предложили друзья-игроки. Их имена — в разделе Телефон > Благодарности.",
+        "tr": "Köylülerden veresiye almak, panoya istek asmak, çiftliği kendi başına işleyen eşler, Pierre'i iflas ettirmek… birçok fikir oyuncu arkadaşlardan geldi. İsimleri Telefon > Teşekkürler bölümünde."
+      },
+      "image": "assets/author/notes/friends.png"
+    },
+    {
+      "id": "tests",
+      "title": {
+        "zh": "测试比玩法还多",
+        "en": "More tests than features",
+        "de": "Mehr Tests als Funktionen",
+        "es": "Más pruebas que funciones",
+        "fr": "Plus de tests que de fonctions",
+        "hu": "Több teszt, mint funkció",
+        "it": "Più test che funzioni",
+        "ja": "遊びよりテストが多い",
+        "ko": "기능보다 테스트가 많다",
+        "pt": "Mais testes que funções",
+        "ru": "Тестов больше, чем функций",
+        "tr": "Özellikten çok test"
+      },
+      "body": {
+        "zh": "写这篇手记的时候，mod 有 994 个单元测试，每改一处先全跑一遍。开发机上还能自动开游戏、读档、找村民说话、截图，看看改得对不对。",
+        "en": "When this note was written, the mod had 994 unit tests, all run after every change. The dev machine can also start the game, load a save, talk to villagers, and take screenshots to check the changes.",
+        "de": "Als diese Notiz entstand, hatte die Mod 994 Unit-Tests, die nach jeder Änderung alle laufen. Der Entwicklungsrechner kann außerdem das Spiel starten, einen Spielstand laden, mit Dorfbewohnern reden und Screenshots machen.",
+        "es": "Cuando se escribió esta nota, el mod tenía 994 pruebas unitarias que se ejecutan tras cada cambio. El equipo de desarrollo además puede abrir el juego, cargar una partida, hablar con los vecinos y hacer capturas.",
+        "fr": "Quand cette note a été écrite, le mod comptait 994 tests unitaires, tous lancés à chaque modification. La machine de développement sait aussi lancer le jeu, charger une partie, parler aux villageois et faire des captures.",
+        "hu": "A jegyzet írásakor a modnak 994 egységtesztje volt, mindegyik lefut minden változtatás után. A fejlesztői gép el tudja indítani a játékot, betölt egy mentést, beszél a falusiakkal és képernyőképet készít.",
+        "it": "Quando è stata scritta questa nota la mod aveva 994 test unitari, eseguiti tutti a ogni modifica. Il computer di sviluppo sa anche avviare il gioco, caricare un salvataggio, parlare con gli abitanti e fare screenshot.",
+        "ja": "このメモを書いたとき、MODには994個の単体テストがあり、変更のたびに全部走らせています。開発機ではゲームを起動してセーブを読み込み、村人と話してスクリーンショットまで自動で撮れます。",
+        "ko": "이 노트를 쓸 때 모드에는 단위 테스트가 994개 있었고, 고칠 때마다 전부 돌립니다. 개발용 컴퓨터는 게임을 켜고 세이브를 불러와 주민과 대화하고 스크린샷까지 자동으로 찍어요.",
+        "pt": "Quando esta nota foi escrita, o mod tinha 994 testes unitários, todos rodados a cada mudança. A máquina de desenvolvimento também abre o jogo, carrega um save, conversa com os moradores e tira prints.",
+        "ru": "Когда писалась эта заметка, у мода было 994 модульных теста, и все они запускаются после каждого изменения. Рабочая машина ещё умеет сама запускать игру, загружать сохранение, говорить с жителями и делать скриншоты.",
+        "tr": "Bu not yazıldığında modun 994 birim testi vardı ve her değişiklikten sonra hepsi çalıştırılıyor. Geliştirme bilgisayarı ayrıca oyunu açıp kayıt yükleyebiliyor, köylülerle konuşup ekran görüntüsü alabiliyor."
+      },
+      "image": ""
+    },
+    {
+      "id": "talk",
+      "title": {
+        "zh": "张口就聊",
+        "en": "Just say it",
+        "de": "Einfach drauflosreden",
+        "es": "Habla sin más",
+        "fr": "Parler, tout simplement",
+        "hu": "Csak mondd",
+        "it": "Parla e basta",
+        "ja": "話しかけるだけ",
+        "ko": "그냥 말하기",
+        "pt": "É só falar",
+        "ru": "Просто скажи",
+        "tr": "Söyleyiver"
+      },
+      "body": {
+        "zh": "最近加的玩法：按 T 打开游戏自带的聊天框说话，身边 5 格内的村民都听得到。两位以上就在原地聊起来，谁接话由 AI 按各人的性子定。",
+        "en": "A recent feature: press T to open the game's own chat box and talk; villagers within 5 tiles hear you. With two or more around, they start chatting right there, and the AI decides who replies based on each personality.",
+        "de": "Eine neue Funktion: Mit T öffnest du den Chat des Spiels und sprichst; Dorfbewohner im Umkreis von 5 Feldern hören dich. Sind es zwei oder mehr, plaudern sie gleich los, und die KI entscheidet nach ihrem Wesen, wer antwortet.",
+        "es": "Una función reciente: pulsa T para abrir el chat del juego y hablar; los vecinos a 5 casillas te oyen. Si hay dos o más, se ponen a charlar allí mismo y la IA decide quién responde según su carácter.",
+        "fr": "Une nouveauté : appuyez sur T pour ouvrir le chat du jeu et parler ; les villageois à 5 cases vous entendent. À deux ou plus, ils discutent sur place et l'IA choisit qui répond selon le caractère de chacun.",
+        "hu": "Új funkció: a T-vel megnyílik a játék csevegője, és beszélhetsz; az 5 mezőn belüli falusiak hallanak. Ha ketten vagy többen vannak, ott helyben beszélgetni kezdenek, és az MI dönti el a jellemük alapján, ki válaszol.",
+        "it": "Una novità: premi T per aprire la chat del gioco e parlare; gli abitanti entro 5 caselle ti sentono. Se sono due o più si mettono a chiacchierare lì, e l'IA decide chi risponde secondo il carattere di ciascuno.",
+        "ja": "最近の新機能：Tでゲームのチャット欄を開いて話すと、5マス以内の村人に聞こえます。2人以上いればその場で話し始め、誰が返すかはAIがそれぞれの性格で決めます。",
+        "ko": "최근 기능: T를 눌러 게임 채팅창을 열고 말하면 5칸 안의 주민이 듣습니다. 두 명 이상이면 그 자리에서 이야기를 시작하고, 누가 대답할지는 AI가 각자의 성격으로 정해요.",
+        "pt": "Uma novidade: aperte T para abrir o chat do jogo e falar; os moradores a até 5 quadrados escutam. Com dois ou mais, eles começam a conversar ali mesmo, e a IA decide quem responde pelo jeito de cada um.",
+        "ru": "Новая функция: нажмите T, чтобы открыть чат игры и говорить; жители в пределах 5 клеток вас слышат. Если их двое или больше, они тут же начинают болтать, а ИИ решает, кто ответит, исходя из характера.",
+        "tr": "Yeni bir özellik: T'ye basıp oyunun kendi sohbet kutusunu aç ve konuş; 5 kare içindeki köylüler seni duyar. İki ya da daha fazlaysa orada sohbete başlarlar, kimin cevap vereceğine yapay zekâ herkesin huyuna göre karar verir."
+      },
+      "image": ""
+    },
+    {
+      "id": "free",
+      "title": {
+        "zh": "为什么一直免费",
+        "en": "Why it stays free",
+        "de": "Warum sie kostenlos bleibt",
+        "es": "Por qué sigue siendo gratis",
+        "fr": "Pourquoi il reste gratuit",
+        "hu": "Miért marad ingyenes",
+        "it": "Perché resta gratuita",
+        "ja": "ずっと無料の理由",
+        "ko": "계속 무료인 이유",
+        "pt": "Por que continua grátis",
+        "ru": "Почему он бесплатный",
+        "tr": "Neden hep ücretsiz"
+      },
+      "body": {
+        "zh": "作者平时做独立游戏，这个 mod 是做给星露谷老乡的礼物，不收钱、不锁功能。新作品有消息时，会放在这个应用的最上面。",
+        "en": "The author makes indie games; this mod is a gift to fellow Stardew players: no charge, nothing locked. When there's news about a new game, it goes at the top of this app.",
+        "de": "Der Autor macht Indie-Spiele; diese Mod ist ein Geschenk an die Stardew-Gemeinde: kostenlos, nichts gesperrt. Gibt es Neues zu einem Spiel, steht es oben in dieser App.",
+        "es": "El autor hace juegos independientes; este mod es un regalo para la gente de Stardew: gratis y sin nada bloqueado. Cuando haya novedades de un juego, irán arriba en esta app.",
+        "fr": "L'auteur fait des jeux indépendants ; ce mod est un cadeau aux joueurs de Stardew : gratuit, rien de verrouillé. Les nouvelles d'un jeu apparaîtront en haut de cette appli.",
+        "hu": "A szerző indie játékokat készít; ez a mod ajándék a Stardew-játékosoknak: ingyenes, semmi sincs lezárva. Ha egy játékról hír van, ennek az alkalmazásnak a tetején jelenik meg.",
+        "it": "L'autore fa giochi indie; questa mod è un regalo per chi gioca a Stardew: gratis, niente di bloccato. Le novità su un gioco compariranno in cima a questa app.",
+        "ja": "作者はインディーゲームを作っています。このMODはスターデュー仲間への贈り物で、お金も取らず機能も閉じません。新作のお知らせがあれば、このアプリのいちばん上に載せます。",
+        "ko": "작가는 인디 게임을 만듭니다. 이 모드는 스타듀 동료들에게 주는 선물이라 돈도 받지 않고 기능도 잠그지 않아요. 새 작품 소식이 있으면 이 앱 맨 위에 올립니다.",
+        "pt": "O autor faz jogos indie; este mod é um presente pra galera do Stardew: grátis e sem nada bloqueado. Quando tiver novidade de algum jogo, ela aparece no topo deste app.",
+        "ru": "Автор делает инди-игры; этот мод — подарок игрокам Stardew: бесплатно и без закрытых функций. Новости об играх будут появляться вверху этого приложения.",
+        "tr": "Yazar bağımsız oyunlar yapıyor; bu mod Stardew oyuncularına bir hediye: ücretsiz, hiçbir şey kilitli değil. Bir oyunla ilgili haber olduğunda bu uygulamanın en üstünde görünecek."
+      },
+      "image": ""
+    }
+  ],
+  "questions": [
+    {
+      "id": "q_nexus",
+      "asker": "Abigail",
+      "note": "nexus",
+      "text": {
+        "zh": "听说这个 mod 最早不是在镇上出的？它最早发在哪儿？",
+        "en": "I heard this mod didn't start in town. Where was it first posted?",
+        "de": "Ich habe gehört, diese Mod kommt gar nicht aus dem Ort. Wo wurde sie zuerst veröffentlicht?",
+        "es": "He oído que este mod no nació en el pueblo. ¿Dónde se publicó primero?",
+        "fr": "Il paraît que ce mod n'est pas né en ville. Où a-t-il été publié en premier ?",
+        "hu": "Úgy hallottam, ez a mod nem a városban született. Hol jelent meg először?",
+        "it": "Ho sentito che questa mod non è nata in paese. Dove è stata pubblicata per prima?",
+        "ja": "このMOD、町で生まれたんじゃないって聞いたよ。最初はどこで公開されたの？",
+        "ko": "이 모드, 우리 마을에서 시작된 게 아니라던데? 처음엔 어디에 올라왔어?",
+        "pt": "Ouvi dizer que este mod não nasceu na cidade. Onde ele foi publicado primeiro?",
+        "ru": "Говорят, этот мод родился не у нас в городе. Где его опубликовали впервые?",
+        "tr": "Bu modun kasabada doğmadığını duydum. İlk nerede yayımlandı?"
+      },
+      "choices": [
+        {
+          "zh": "N 网",
+          "en": "Nexus Mods",
+          "de": "Nexus Mods",
+          "es": "Nexus Mods",
+          "fr": "Nexus Mods",
+          "hu": "Nexus Mods",
+          "it": "Nexus Mods",
+          "ja": "Nexus Mods",
+          "ko": "Nexus Mods",
+          "pt": "Nexus Mods",
+          "ru": "Nexus Mods",
+          "tr": "Nexus Mods"
+        },
+        {
+          "zh": "鹈鹕镇周报",
+          "en": "The Pelican Town weekly",
+          "de": "Die Pelikanstadt-Zeitung",
+          "es": "El semanario de Pueblo Pelícano",
+          "fr": "L'hebdo de Pélican Town",
+          "hu": "A Pelikánváros hetilap",
+          "it": "Il settimanale di Pelican Town",
+          "ja": "ペリカンタウン週報",
+          "ko": "펠리컨 타운 주간지",
+          "pt": "O semanário de Pelican Town",
+          "ru": "Еженедельник Пеликан-Тауна",
+          "tr": "Pelican Town haftalık gazetesi"
+        },
+        {
+          "zh": "祖祖城电视台",
+          "en": "Zuzu City TV",
+          "de": "Zuzu City TV",
+          "es": "La tele de Ciudad Zuzu",
+          "fr": "La télé de Zuzu City",
+          "hu": "Zuzu City tévé",
+          "it": "La TV di Zuzu City",
+          "ja": "ズズシティのテレビ",
+          "ko": "주주 시티 방송",
+          "pt": "A TV de Zuzu City",
+          "ru": "Телевидение Зузу-Сити",
+          "tr": "Zuzu City televizyonu"
+        }
+      ],
+      "answer": 0,
+      "reward": "(O)395",
+      "qty": 3
+    },
+    {
+      "id": "q_languages",
+      "asker": "Sam",
+      "note": "languages",
+      "text": {
+        "zh": "我想把手机换成别的语言玩玩，这个 mod 能切几种语言？",
+        "en": "I want to switch my phone to another language. How many languages does this mod support?",
+        "de": "Ich will mein Handy auf eine andere Sprache stellen. Wie viele Sprachen kann diese Mod?",
+        "es": "Quiero poner el teléfono en otro idioma. ¿Cuántos idiomas tiene este mod?",
+        "fr": "Je veux passer mon téléphone dans une autre langue. Combien de langues ce mod propose-t-il ?",
+        "hu": "Át akarom állítani a telefonom nyelvét. Hány nyelvet tud ez a mod?",
+        "it": "Voglio mettere il telefono in un'altra lingua. Quante lingue ha questa mod?",
+        "ja": "スマホを別の言語にしてみたいんだ。このMODは何言語に対応してる？",
+        "ko": "휴대폰을 다른 언어로 바꿔 보고 싶어. 이 모드는 몇 개 언어를 지원해?",
+        "pt": "Quero trocar o idioma do celular. Quantos idiomas este mod tem?",
+        "ru": "Хочу переключить телефон на другой язык. Сколько языков поддерживает этот мод?",
+        "tr": "Telefonumu başka bir dile almak istiyorum. Bu mod kaç dili destekliyor?"
+      },
+      "choices": [
+        {
+          "zh": "6 种",
+          "en": "6",
+          "de": "6",
+          "es": "6",
+          "fr": "6",
+          "hu": "6",
+          "it": "6",
+          "ja": "6言語",
+          "ko": "6개",
+          "pt": "6",
+          "ru": "6",
+          "tr": "6"
+        },
+        {
+          "zh": "12 种",
+          "en": "12",
+          "de": "12",
+          "es": "12",
+          "fr": "12",
+          "hu": "12",
+          "it": "12",
+          "ja": "12言語",
+          "ko": "12개",
+          "pt": "12",
+          "ru": "12",
+          "tr": "12"
+        },
+        {
+          "zh": "20 种",
+          "en": "20",
+          "de": "20",
+          "es": "20",
+          "fr": "20",
+          "hu": "20",
+          "it": "20",
+          "ja": "20言語",
+          "ko": "20개",
+          "pt": "20",
+          "ru": "20",
+          "tr": "20"
+        }
+      ],
+      "answer": 1,
+      "reward": "(O)221",
+      "qty": 1
+    },
+    {
+      "id": "q_friends",
+      "asker": "Penny",
+      "note": "friends",
+      "text": {
+        "zh": "把皮埃尔挤兑破产这种主意，是谁想出来的？",
+        "en": "Whose idea was it to run Pierre out of business?",
+        "de": "Wessen Idee war es, Pierre aus dem Geschäft zu drängen?",
+        "es": "¿De quién fue la idea de arruinar a Pierre?",
+        "fr": "De qui venait l'idée de ruiner Pierre ?",
+        "hu": "Kinek az ötlete volt Pierre-t csődbe juttatni?",
+        "it": "Di chi era l'idea di mandare in rovina Pierre?",
+        "ja": "ピエールを倒産させるって、誰のアイデア？",
+        "ko": "피에르를 파산시키자는 건 누구 아이디어였어?",
+        "pt": "De quem foi a ideia de quebrar o Pierre?",
+        "ru": "Чья это была идея — разорить Пьера?",
+        "tr": "Pierre'i iflas ettirme fikri kimdendi?"
+      },
+      "choices": [
+        {
+          "zh": "作者自己",
+          "en": "The author's own",
+          "de": "Die des Autors",
+          "es": "Del propio autor",
+          "fr": "De l'auteur lui-même",
+          "hu": "A szerzőé",
+          "it": "Dell'autore stesso",
+          "ja": "作者自身",
+          "ko": "작가 본인",
+          "pt": "Do próprio autor",
+          "ru": "Самого автора",
+          "tr": "Yazarın kendisinden"
+        },
+        {
+          "zh": "玩家朋友们",
+          "en": "Players & friends",
+          "de": "Befreundete Spieler",
+          "es": "Jugadores amigos",
+          "fr": "Des joueurs amis",
+          "hu": "Játékostársak és barátok",
+          "it": "Giocatori e amici",
+          "ja": "プレイヤーの仲間",
+          "ko": "플레이어 친구들",
+          "pt": "Jogadores amigos",
+          "ru": "Друзья-игроки",
+          "tr": "Oyuncu arkadaşlar"
+        },
+        {
+          "zh": "刘易斯镇长",
+          "en": "Mayor Lewis",
+          "de": "Bürgermeister Lewis",
+          "es": "Del alcalde Lewis",
+          "fr": "Du maire Lewis",
+          "hu": "Lewis polgármesteré",
+          "it": "Del sindaco Lewis",
+          "ja": "ルイス町長",
+          "ko": "루이스 촌장",
+          "pt": "Do prefeito Lewis",
+          "ru": "Мэра Льюиса",
+          "tr": "Belediye Başkanı Lewis'ten"
+        }
+      ],
+      "answer": 1,
+      "reward": "(O)253",
+      "qty": 2
+    },
+    {
+      "id": "q_tests",
+      "asker": "Maru",
+      "note": "tests",
+      "text": {
+        "zh": "我对他们怎么测试很好奇。写开发手记那天，mod 有多少个单元测试？",
+        "en": "I'm curious how they test it. How many unit tests did the mod have when the dev notes were written?",
+        "de": "Mich interessiert, wie sie testen. Wie viele Unit-Tests hatte die Mod, als die Entwicklernotizen geschrieben wurden?",
+        "es": "Me intriga cómo lo prueban. ¿Cuántas pruebas unitarias tenía el mod cuando se escribieron las notas?",
+        "fr": "Je me demande comment ils testent. Combien de tests unitaires le mod avait-il quand les notes ont été écrites ?",
+        "hu": "Kíváncsi vagyok, hogyan tesztelnek. Hány egységtesztje volt a modnak, amikor a jegyzetek készültek?",
+        "it": "Sono curiosa di come fanno i test. Quanti test unitari aveva la mod quando sono state scritte le note?",
+        "ja": "どうやってテストしてるのか気になるの。開発メモを書いた日、単体テストはいくつあった？",
+        "ko": "어떻게 테스트하는지 궁금해. 개발 노트를 쓴 날 단위 테스트가 몇 개였어?",
+        "pt": "Tenho curiosidade sobre os testes. Quantos testes unitários o mod tinha quando as notas foram escritas?",
+        "ru": "Мне интересно, как они тестируют. Сколько модульных тестов было у мода, когда писались заметки?",
+        "tr": "Nasıl test ettiklerini merak ediyorum. Notlar yazıldığında modun kaç birim testi vardı?"
+      },
+      "choices": [
+        {
+          "zh": "99 个",
+          "en": "99",
+          "de": "99",
+          "es": "99",
+          "fr": "99",
+          "hu": "99",
+          "it": "99",
+          "ja": "99個",
+          "ko": "99개",
+          "pt": "99",
+          "ru": "99",
+          "tr": "99"
+        },
+        {
+          "zh": "994 个",
+          "en": "994",
+          "de": "994",
+          "es": "994",
+          "fr": "994",
+          "hu": "994",
+          "it": "994",
+          "ja": "994個",
+          "ko": "994개",
+          "pt": "994",
+          "ru": "994",
+          "tr": "994"
+        },
+        {
+          "zh": "9940 个",
+          "en": "9940",
+          "de": "9940",
+          "es": "9940",
+          "fr": "9940",
+          "hu": "9940",
+          "it": "9940",
+          "ja": "9940個",
+          "ko": "9940개",
+          "pt": "9940",
+          "ru": "9940",
+          "tr": "9940"
+        }
+      ],
+      "answer": 1,
+      "reward": "(O)72",
+      "qty": 1
+    },
+    {
+      "id": "q_talk",
+      "asker": "Sebastian",
+      "note": "talk",
+      "text": {
+        "zh": "想不打开对话框就跟身边的人说话，该按哪个键？",
+        "en": "Which key lets you talk to the people around you without opening a dialogue box?",
+        "de": "Mit welcher Taste redest du mit den Leuten um dich herum, ohne ein Dialogfenster zu öffnen?",
+        "es": "¿Qué tecla sirve para hablar con la gente de alrededor sin abrir un cuadro de diálogo?",
+        "fr": "Quelle touche permet de parler aux gens autour sans ouvrir de boîte de dialogue ?",
+        "hu": "Melyik gombbal beszélhetsz a körülötted lévőkkel párbeszédablak nélkül?",
+        "it": "Quale tasto serve per parlare con chi hai intorno senza aprire un dialogo?",
+        "ja": "会話ウィンドウを開かずに周りの人に話しかけるには、どのキー？",
+        "ko": "대화창을 열지 않고 주변 사람에게 말을 걸려면 어떤 키를 눌러?",
+        "pt": "Qual tecla serve pra falar com quem está por perto sem abrir uma caixa de diálogo?",
+        "ru": "Какая клавиша позволяет говорить с людьми рядом, не открывая окно диалога?",
+        "tr": "Diyalog kutusu açmadan etrafındakilerle konuşmak için hangi tuşa basılır?"
+      },
+      "choices": [
+        {
+          "zh": "T",
+          "en": "T",
+          "de": "T",
+          "es": "T",
+          "fr": "T",
+          "hu": "T",
+          "it": "T",
+          "ja": "T",
+          "ko": "T",
+          "pt": "T",
+          "ru": "T",
+          "tr": "T"
+        },
+        {
+          "zh": "G",
+          "en": "G",
+          "de": "G",
+          "es": "G",
+          "fr": "G",
+          "hu": "G",
+          "it": "G",
+          "ja": "G",
+          "ko": "G",
+          "pt": "G",
+          "ru": "G",
+          "tr": "G"
+        },
+        {
+          "zh": "Q",
+          "en": "Q",
+          "de": "Q",
+          "es": "Q",
+          "fr": "Q",
+          "hu": "Q",
+          "it": "Q",
+          "ja": "Q",
+          "ko": "Q",
+          "pt": "Q",
+          "ru": "Q",
+          "tr": "Q"
+        }
+      ],
+      "answer": 0,
+      "reward": "(O)74",
+      "qty": 1
+    }
+  ]
+}
