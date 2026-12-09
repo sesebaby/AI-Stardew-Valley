@@ -2,6 +2,8 @@
 
 > 让鹈鹕镇的村民真正“活”起来。
 
+**中文** · [English (For Nexus Mods Reviewers & Players)](README.en.md)
+
 **当前版本**：1.1.0（[这一版更新了什么](docs/更新说明.md)）  
 **运行环境**：Stardew Valley 1.6+ / SMAPI 4.0+  
 **作者**：远古牛哥  
@@ -270,7 +272,7 @@ src/AISV.Mod/           SMAPI 入口、mod 清单、文字和素材
 tests/AISV.Core.Tests/  单元测试
 docs/更新说明.md        各版本更新说明
 docs/新功能指南.md      43 节全量图文指南与 8 大分类开关速查表
-docs/images/            指南实机截图库（148 张独立实机图）
+docs/images/            指南实机截图库（157 张独立实机图）
 tools/pack.py           Nexus 合规打包脚本
 tools/linux-game/       开发机上跑真实游戏、联机测试（不进发布包）
 tools/art/              像素素材处理与整理工具（开发用）
